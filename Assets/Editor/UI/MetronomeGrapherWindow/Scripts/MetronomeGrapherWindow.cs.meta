@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: fdb87a70d5e25404dbc20e9ea3cb6762
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ViewDataDictionary: {instanceID: 0}
+  - metronomeWindow: {fileID: 9197481963319205126, guid: 2141a1221cce54b0f8019bed2d469139, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

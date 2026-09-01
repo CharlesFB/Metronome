@@ -27,8 +27,8 @@ namespace MagicTavern.FrontEngine.Metronome
         /// <returns>展平后的频谱幅度列表；参数非法时返回空列表</returns>
         public static List<float> GetClipPcmFFT(
             AudioClip clip,
-            int windowSize = ClipWindowConfig.DefaultFftWindowSize,
-            int stepSize = ClipWindowConfig.DefaultFftStepSize)
+            int windowSize = ClipWindowConfig.DEFAULT_FFT_WINDOW_SIZE,
+            int stepSize = ClipWindowConfig.DEFAULT_FFT_STEP_SIZE)
         {
             if (clip == null)
             {
@@ -93,7 +93,7 @@ namespace MagicTavern.FrontEngine.Metronome
         public static float GetBeatSpacing(
             AudioClip clip,
             int bpm,
-            int stepSize = ClipWindowConfig.DefaultFftStepSize)
+            int stepSize = ClipWindowConfig.DEFAULT_FFT_STEP_SIZE)
         {
             if (clip == null || clip.frequency <= 0 || bpm <= 0 || stepSize <= 0)
             {

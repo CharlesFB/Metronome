@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:metro="MagicTavern.FrontEngine.Metronome"
+         xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Editor/UI/MetronomeGrapherWindow/Uss/MetronomeGrapherWindow.uss?fileID=7433441132597879392&amp;guid=80c9ee26432934d0597ea8e679baa85c&amp;type=3#MetronomeGrapherWindow" />
+    <ui:VisualElement style="flex-grow: 1;">
+        <ui:VisualElement style="flex-grow: 1;" />
+        <ui:VisualElement style="flex-grow: 1;">
+            <ui:ScrollView name="svSpectrumWindow" mode="Horizontal" class="player-window">
+                <metro:SpectrumTrack name="spectrumTrack" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

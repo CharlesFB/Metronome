@@ -1,0 +1,33 @@
+.player-window {
+    width: 100%;
+    height: 200px;
+    min-height: 200px;
+    max-height: 200px;
+    background-color: #2d2d2d;
+    border-radius: 8px;
+}
+
+.player-window .unity-scroll-view__content-viewport {
+    flex-grow: 1;
+}
+
+.player-window .unity-scroll-view__content-container {
+    height: 100%;
+    flex-direction: row;
+}
+
+.spectrum-track {
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* 动态添加的交互控件的基础样式 */
+.action-marker {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 10px;
+    background-color: #ffcc00;
+    border-radius: 10px;
+}
