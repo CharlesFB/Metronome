@@ -20,8 +20,12 @@ namespace MagicTavern.FrontEngine.Metronome
         public SpectrumTrack()
         {
             AddToClassList("spectrum-track");
+            
+            pickingMode = PickingMode.Position;
             generateVisualContent += OnGenerateVisualContent;
+            
             RegisterCallback<GeometryChangedEvent>(_ => MarkDirtyRepaint());
+            RegisterCallback<ClickEvent>(OnClicked);
         }
 
         public void InitData(float[] data, float duration)
@@ -36,7 +40,21 @@ namespace MagicTavern.FrontEngine.Metronome
         public void UpdateProgress(float progress)
         {
             _playbackProgress = progress;
-            MarkDirtyRepaint(); // 每帧或定时更新进度线
+            MarkDirtyRepaint();
+        }
+
+        private void OnClicked(ClickEvent evt)
+        {
+            MoveProgressLine(evt);
+        }
+
+        private void MoveProgressLine(ClickEvent evt)
+        {
+            if (evt.target != this) return;
+            
+            float time = evt.localPosition.x / _pixelsPerSecond;
+            time = Mathf.Clamp(time, 0f, _totalDuration);
+            UpdateProgress(_totalDuration > 0f ? time / _totalDuration : 0f);
         }
 
         private void OnGenerateVisualContent(MeshGenerationContext mgc)
