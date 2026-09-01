@@ -7,6 +7,7 @@ namespace MagicTavern.FrontEngine.Metronome
     {
         ApplicationStater()
         {
+            // 仅初始化编辑器服务。运行时入口是 MetroConductor。
             ServiceManager.Initialize();
         }
     }

@@ -1,7 +1,7 @@
 namespace MagicTavern.FrontEngine.Metronome
 {
     /// <summary>
-    /// 统一注册服务初始化单例，只包含一个Initialize静态方法
+    /// 编辑器域重载后的服务注册入口。运行时播放不要走这里，用场景里的 MetroConductor。
     /// </summary>
     public sealed class ServiceManager
     {
