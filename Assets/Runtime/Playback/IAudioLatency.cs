@@ -2,7 +2,9 @@ namespace MagicTavern.FrontEngine.Metronome
 {
     public readonly struct AudioLatency
     {
+        // 估算的混音缓冲延迟
         public readonly double OutputMs;
+        // 硬件延迟（需外部调整）
         public readonly double CalibrationMs;
 
         public AudioLatency(double outputMs, double calibrationMs)
