@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="LaneItem" style="flex-grow: 0; height: 30px; max-height: 35px; min-height: 30px; flex-direction: row-reverse; justify-content: space-between; border-left-color: rgb(107, 255, 0); border-right-color: rgb(107, 255, 0); border-top-color: rgb(107, 255, 0); border-bottom-color: rgb(107, 255, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; width: 330px;">
+        <ui:Button text="Remove" parse-escape-sequences="true" display-tooltip-when-elided="true" name="btnRemove" style="margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px;" />
+    </ui:VisualElement>
+</ui:UXML>
