@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using MagicTavern.FrontEngine.Metronome;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -13,16 +14,28 @@ public class MetronomeGrapherWindow : EditorWindow
     [SerializeField] private VisualTreeAsset metronomeWindow = default;
     [SerializeField] private VisualTreeAsset laneItemUxml; 
     [SerializeField] private VisualTreeAsset EventItemUxml;
-    
+
+    [SerializeField] private MetroSource _source;
+    [SerializeField] private bool _sourceLocked;
+
     private List<EventLane> _laneSlots = new List<EventLane> { null };
     private ListView _lvLanes;
-    private MetroSource _source = null;
-    
+    private ListView _lvEvents;
+    private VisualElement _eventRow;
+
     private ObjectField _sourceField;
-    
+    private SpectrumTrack _track;
+    private Button _btnAddEvent;
+    private TextField _tfIndex;
+    private TextField _tfEventId;
+    private TextField _tfTime;
+    private TextField _tfPayload;
+    private TextField _tfSeek;
+
     private EventLane _currentLane = null;
     private MetroEvent _selectedEvent = null;
     private double _seekSeconds = 0;
+    private bool _applyingEventInfo;
 
     private AudioClip _clip = null;
 
@@ -34,20 +47,18 @@ public class MetronomeGrapherWindow : EditorWindow
         wnd.minSize = new Vector2(1000, 600);
     }
     
-    public void ShowMetronomeTimeline(MetroSource source)
+    public static void ShowMetronomeTimeline(MetroSource source)
     {
         MetronomeGrapherWindow wnd = GetWindow<MetronomeGrapherWindow>();
         wnd.titleContent = new GUIContent("MetronomeGrapherWindow");
         wnd.minSize = new Vector2(1000, 600);
-        
-        _source = source;
-        _source.AnalyzeFromClip();
-        _clip = source?.clip;
+        wnd.BindSource(source, lockField: true);
     }
 
     public void CreateGUI()
     {
         VisualElement rt = rootVisualElement;
+        rt.Clear();
         var root = metronomeWindow.CloneTree();
         root.StretchToParentSize();
         rt.Add(root);
@@ -61,19 +72,59 @@ public class MetronomeGrapherWindow : EditorWindow
         SetupSourceField(rootVisualElement);
         SetupSpectrum(rootVisualElement);
         SetupLaneList(rootVisualElement);
+        SetupEventList(rootVisualElement);
+        ApplySourceToField();
+    }
+
+    private void BindSource(MetroSource source, bool lockField)
+    {
+        bool sourceChanged = _source != source;
+        _source = source;
+        _sourceLocked = lockField && source != null;
+
+        if (sourceChanged)
+            ResetLaneSlots();
+
+        ApplySourceToField();
+        if (rootVisualElement != null)
+            SetupSpectrum(rootVisualElement);
+    }
+
+    private void ApplySourceToField()
+    {
+        if (_sourceField == null) return;
+
+        _sourceField.SetValueWithoutNotify(_source);
+        _sourceField.SetEnabled(!_sourceLocked);
+    }
+
+    private void ResetLaneSlots()
+    {
+        _laneSlots.Clear();
+        _laneSlots.Add(null);
+        _currentLane = null;
+        _selectedEvent = null;
+        if (_lvLanes == null) return;
+
+        _lvLanes.itemsSource = _laneSlots;
+        _lvLanes.Rebuild();
+        _lvLanes.ClearSelection();
+        RefreshEventList();
     }
 
     private void GenerateSampleTrack(VisualElement root)
     {
-        var track = root.Q<SpectrumTrack>("spectrumTrack");
-        if (track == null)
+        _track = root.Q<SpectrumTrack>("spectrumTrack");
+        if (_track == null)
         {
             var scrollView = root.Q<ScrollView>("svSpectrumWindow");
-            track = new SpectrumTrack();
-            scrollView.Add(track);
+            _track = new SpectrumTrack();
+            scrollView.Add(_track);
         }
 
-        track.InitData(CreatePlaceholderSpectrum(PLACEHOLDER_SAMPLE_COUNT), PLACEHOLDER_DURATION_SECONDS);
+        _track.SeekChanged += OnSpectrumSeek;
+        _track.InitData(CreatePlaceholderSpectrum(PLACEHOLDER_SAMPLE_COUNT), PLACEHOLDER_DURATION_SECONDS);
+        _track.SetSeekSeconds((float)_seekSeconds);
     }
 
     private void SetupSourceField(VisualElement root)
@@ -89,20 +140,13 @@ public class MetronomeGrapherWindow : EditorWindow
         _sourceField.style.maxWidth = 200;
         _sourceField.style.overflow = Overflow.Hidden;
         _sourceField.style.textOverflow = TextOverflow.Ellipsis;
-        if (_source != null)
-        {
-            _sourceField.SetValueWithoutNotify(_source);
-            _sourceField.SetEnabled(false);
-        }
-        else
-            _sourceField.RegisterValueChangedCallback(OnFieldChanged);
+        _sourceField.RegisterValueChangedCallback(OnFieldChanged);
         sourceContainer.Add(_sourceField);
     }
 
     private void OnFieldChanged(ChangeEvent<UnityEngine.Object> evt)
     {
-        _source = (MetroSource)evt.newValue;
-        SetupSpectrum(rootVisualElement);
+        BindSource(evt.newValue as MetroSource, lockField: false);
     }
 
     private void SetupSpectrum(VisualElement root)
@@ -133,11 +177,24 @@ public class MetronomeGrapherWindow : EditorWindow
     {
         if (lane == null) return;
 
-        bool ok = lane.source == _source && !_laneSlots.Contains(lane);
-        if (!ok)
+        if (_source == null)
         {
-            Debug.LogWarning("[Metronome] Lane 必须引用当前 Source，且不能重复。");
-            _lvLanes.RefreshItem(index); // 仍按 slots[index]==null 显示
+            Debug.LogWarning("[Metronome] 请先指定 MetroSource。");
+            _lvLanes.RefreshItem(index);
+            return;
+        }
+
+        if (lane.source != _source)
+        {
+            Debug.LogWarning("[Metronome] Lane 必须引用当前 Source。");
+            _lvLanes.RefreshItem(index);
+            return;
+        }
+
+        if (_laneSlots.Contains(lane))
+        {
+            Debug.LogWarning("[Metronome] 该 Lane 已在列表中。");
+            _lvLanes.RefreshItem(index);
             return;
         }
 
@@ -145,30 +202,210 @@ public class MetronomeGrapherWindow : EditorWindow
         if (_laneSlots[_laneSlots.Count - 1] != null)
             _laneSlots.Add(null);
         _lvLanes.Rebuild();
+        _lvLanes.selectedIndex = index;
+        SyncCurrentLaneFromList();
     }
 
     private void OnLaneRemoved(int index)
     {
         if (_laneSlots[index] == null) return;
+
+        EventLane removed = _laneSlots[index];
         _laneSlots.RemoveAt(index);
         if (_laneSlots.Count == 0 || _laneSlots[_laneSlots.Count - 1] != null)
             _laneSlots.Add(null);
+
+        if (_currentLane == removed)
+        {
+            _currentLane = null;
+            _selectedEvent = null;
+        }
+
         _lvLanes.Rebuild();
+        SyncCurrentLaneFromList();
     }
 
     private void OnLaneSelectionChanged(IEnumerable<object> selected)
     {
-        // ListView 的 selectedIndex 对应 _laneSlots
+        SyncCurrentLaneFromList();
+    }
+
+    private void SyncCurrentLaneFromList()
+    {
         int i = _lvLanes.selectedIndex;
-        if (i < 0 || _laneSlots[i] == null) return;
-        
-        _currentLane = _laneSlots[i]; 
+        if (i < 0 || i >= _laneSlots.Count || _laneSlots[i] == null)
+        {
+            _currentLane = null;
+            _selectedEvent = null;
+            RefreshEventList();
+            return;
+        }
+
+        if (_currentLane != _laneSlots[i])
+        {
+            _currentLane = _laneSlots[i];
+            _selectedEvent = null;
+        }
+
+        RefreshEventList();
+    }
+
+    private void SetupEventList(VisualElement root)
+    {
+        _lvEvents = root.Q<ListView>("lvEventContainer");
+        _lvEvents.selectionType = SelectionType.None;
+        _lvEvents.showBoundCollectionSize = false;
+
+        var scroll = _lvEvents.Q<ScrollView>();
+        scroll.mode = ScrollViewMode.Horizontal;
+        _eventRow = scroll.contentContainer;
+        _eventRow.style.flexDirection = FlexDirection.Row;
+        _eventRow.style.flexGrow = 1;
+        _eventRow.style.height = Length.Percent(100);
+        _eventRow.style.alignItems = Align.Stretch;
+
+        _tfIndex = root.Q<TextField>("tfIndex");
+        _tfEventId = root.Q<TextField>("tfEventId");
+        _tfTime = root.Q<TextField>("tfTime");
+        _tfPayload = root.Q<TextField>("tfPayload");
+        _tfSeek = root.Q<TextField>("tfSeek");
+        _btnAddEvent = root.Q<Button>("btnAddEvent");
+
+        _tfEventId.pickingMode = PickingMode.Position;
+        _tfTime.pickingMode = PickingMode.Position;
+        _tfPayload.pickingMode = PickingMode.Position;
+        _tfSeek.pickingMode = PickingMode.Position;
+
+        _tfEventId.RegisterValueChangedCallback(OnEventFieldChanged);
+        _tfTime.RegisterValueChangedCallback(OnEventFieldChanged);
+        _tfPayload.RegisterValueChangedCallback(OnEventFieldChanged);
+        _tfSeek.SetValueWithoutNotify(_seekSeconds.ToString("0.###", CultureInfo.InvariantCulture));
+        _tfSeek.RegisterValueChangedCallback(OnSeekFieldChanged);
+        _btnAddEvent.clicked += AddEvent;
+
+        RefreshEventList();
+    }
+
+    private void RefreshEventList()
+    {
+        if (_eventRow == null) return;
+
+        _eventRow.Clear();
+        if (_currentLane != null && _currentLane.events != null)
+        {
+            bool stillSelected = false;
+            foreach (var metroEvent in _currentLane.events)
+            {
+                var item = new EventItem(EventItemUxml);
+                item.Bind(metroEvent);
+                item.SetSelected(metroEvent == _selectedEvent);
+                item.Clicked += OnEventItemClicked;
+                _eventRow.Add(item);
+                if (metroEvent == _selectedEvent)
+                    stillSelected = true;
+            }
+
+            if (!stillSelected)
+                _selectedEvent = null;
+        }
+        else
+        {
+            _selectedEvent = null;
+        }
+
+        RefreshEventInfo();
+        if (_btnAddEvent != null)
+            _btnAddEvent.SetEnabled(_currentLane != null);
+    }
+
+    private void OnEventItemClicked(EventItem item)
+    {
+        _selectedEvent = item.Event;
+        foreach (var child in _eventRow.Children())
+        {
+            if (child is EventItem eventItem)
+                eventItem.SetSelected(eventItem.Event == _selectedEvent);
+        }
+
+        RefreshEventInfo();
+    }
+
+    private void AddEvent()
+    {
+        if (_currentLane == null)
+        {
+            Debug.LogWarning("[Metronome] 请先选中一条 EventLane。");
+            return;
+        }
+
+        SyncSeekFromField();
+        string eventId = string.IsNullOrWhiteSpace(_currentLane.laneId) ? "event" : _currentLane.laneId;
+
+        Undo.RecordObject(_currentLane, "Add MetroEvent");
+        _selectedEvent = _currentLane.AddEvent((float)_seekSeconds, eventId);
+        EditorUtility.SetDirty(_currentLane);
+        RefreshEventList();
     }
 
     private void RefreshEventInfo()
     {
-        if (_currentLane == null) return;
-        
+        if (_tfIndex == null) return;
+
+        _applyingEventInfo = true;
+        if (_selectedEvent == null)
+        {
+            _tfIndex.SetValueWithoutNotify(string.Empty);
+            _tfEventId.SetValueWithoutNotify(string.Empty);
+            _tfTime.SetValueWithoutNotify(string.Empty);
+            _tfPayload.SetValueWithoutNotify(string.Empty);
+        }
+        else
+        {
+            _tfIndex.SetValueWithoutNotify(_selectedEvent.index.ToString());
+            _tfEventId.SetValueWithoutNotify(_selectedEvent.eventId ?? string.Empty);
+            _tfTime.SetValueWithoutNotify(_selectedEvent.time.ToString("0.###", CultureInfo.InvariantCulture));
+            _tfPayload.SetValueWithoutNotify(_selectedEvent.payload ?? string.Empty);
+        }
+
+        _applyingEventInfo = false;
+    }
+
+    private void OnEventFieldChanged(ChangeEvent<string> evt)
+    {
+        if (_applyingEventInfo || _selectedEvent == null || _currentLane == null)
+            return;
+
+        Undo.RecordObject(_currentLane, "Edit MetroEvent");
+        _selectedEvent.eventId = _tfEventId.value;
+        _selectedEvent.payload = _tfPayload.value;
+        if (float.TryParse(_tfTime.value, NumberStyles.Float, CultureInfo.InvariantCulture, out float time))
+            _selectedEvent.time = Mathf.Max(0f, time);
+
+        _currentLane.Renumber();
+        EditorUtility.SetDirty(_currentLane);
+        RefreshEventList();
+    }
+
+    private void OnSeekFieldChanged(ChangeEvent<string> evt)
+    {
+        if (!float.TryParse(evt.newValue, NumberStyles.Float, CultureInfo.InvariantCulture, out float time))
+            return;
+
+        _seekSeconds = Mathf.Max(0f, time);
+        _track?.SetSeekSeconds((float)_seekSeconds);
+    }
+
+    private void OnSpectrumSeek(float time)
+    {
+        _seekSeconds = time;
+        _tfSeek?.SetValueWithoutNotify(time.ToString("0.###", CultureInfo.InvariantCulture));
+    }
+
+    private void SyncSeekFromField()
+    {
+        if (_tfSeek == null) return;
+        if (float.TryParse(_tfSeek.value, NumberStyles.Float, CultureInfo.InvariantCulture, out float time))
+            _seekSeconds = Mathf.Max(0f, time);
     }
 
     private static float[] CreatePlaceholderSpectrum(int sampleCount)

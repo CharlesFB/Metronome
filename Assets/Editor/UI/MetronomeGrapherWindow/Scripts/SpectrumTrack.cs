@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -6,6 +7,8 @@ namespace MagicTavern.FrontEngine.Metronome
     public class SpectrumTrack : VisualElement
     {
         public new class UxmlFactory : UxmlFactory<SpectrumTrack, UxmlTraits> { }
+
+        public event Action<float> SeekChanged;
 
         // 频谱数据 (0.0 到 1.0 的归一化浮点数组)
         private float[] _spectrumData;
@@ -43,6 +46,18 @@ namespace MagicTavern.FrontEngine.Metronome
             MarkDirtyRepaint();
         }
 
+        public void SetSeekSeconds(float time)
+        {
+            if (_totalDuration <= 0f)
+            {
+                UpdateProgress(0f);
+                return;
+            }
+
+            time = Mathf.Clamp(time, 0f, _totalDuration);
+            UpdateProgress(time / _totalDuration);
+        }
+
         private void OnClicked(ClickEvent evt)
         {
             MoveProgressLine(evt);
@@ -55,6 +70,7 @@ namespace MagicTavern.FrontEngine.Metronome
             float time = evt.localPosition.x / _pixelsPerSecond;
             time = Mathf.Clamp(time, 0f, _totalDuration);
             UpdateProgress(_totalDuration > 0f ? time / _totalDuration : 0f);
+            SeekChanged?.Invoke(time);
         }
 
         private void OnGenerateVisualContent(MeshGenerationContext mgc)

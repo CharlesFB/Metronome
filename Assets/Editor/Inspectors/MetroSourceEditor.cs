@@ -12,13 +12,11 @@ namespace MagicTavern.FrontEngine.Metronome
 
             var source = (MetroSource)target;
             EditorGUILayout.Space();
-            using (new EditorGUI.DisabledScope(source.clip == null))
+            using (new EditorGUI.DisabledScope(!source.clip))
             {
-                if (GUILayout.Button("Analyze From Clip"))
+                if (GUILayout.Button("Open Metronome Grapher"))
                 {
-                    Undo.RecordObject(source, "Analyze MetroSource");
-                    source.AnalyzeFromClip();
-                    EditorUtility.SetDirty(source);
+                    MetronomeGrapherWindow.ShowMetronomeTimeline(source);
                 }
             }
         }

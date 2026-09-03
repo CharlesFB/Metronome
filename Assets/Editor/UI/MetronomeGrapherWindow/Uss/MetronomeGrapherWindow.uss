@@ -31,3 +31,18 @@
     background-color: #ffcc00;
     border-radius: 10px;
 }
+
+#lvEventContainer .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    height: 100%;
+}
+
+.event-item--selected #EventItem {
+    border-left-color: #ffcc00;
+    border-right-color: #ffcc00;
+    border-top-color: #ffcc00;
+    border-bottom-color: #ffcc00;
+    background-color: #6a5a18;
+}

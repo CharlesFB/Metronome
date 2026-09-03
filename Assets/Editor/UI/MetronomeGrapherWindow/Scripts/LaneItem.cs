@@ -19,6 +19,10 @@ public class LaneItem : VisualElement
         Add(root);
         style.flexDirection = FlexDirection.Row;
         style.height = 30;
+        style.flexGrow = 1;
+        style.width = Length.Percent(100);
+        root.style.flexGrow = 1;
+        root.style.width = Length.Percent(100);
 
         _field = new ObjectField
         {
@@ -33,7 +37,10 @@ public class LaneItem : VisualElement
         _btnRemove = root.Q<Button>("btnRemove");
         _btnRemove.clicked += () => LaneRemoved?.Invoke(_index);
 
-        root.Q<VisualElement>("LaneItem").Add(_field);
+        var row = root.Q<VisualElement>("LaneItem");
+        row.style.flexGrow = 1;
+        row.style.width = Length.Percent(100);
+        row.Add(_field);
     }
 
     public void Bind(EventLane lane, int index)
