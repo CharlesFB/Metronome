@@ -39,7 +39,7 @@
     height: 100%;
 }
 
-.event-item--selected #EventItem {
+#EventItem.event-item--selected {
     border-left-color: #ffcc00;
     border-right-color: #ffcc00;
     border-top-color: #ffcc00;

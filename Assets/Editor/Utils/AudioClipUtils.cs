@@ -17,6 +17,66 @@ namespace MagicTavern.FrontEngine.Metronome
         }
 
         /// <summary>
+        /// 把 clip 压成一维振幅包络（峰值），归一化到 0~1。给 SpectrumTrack 用，不做 FFT。
+        /// </summary>
+        public static float[] GetClipEnvelope(AudioClip clip, int binCount)
+        {
+            if (clip == null || clip.samples <= 0 || clip.channels <= 0 || binCount <= 0)
+            {
+                return Array.Empty<float>();
+            }
+
+            clip.LoadAudioData();
+            int channels = clip.channels;
+            float[] interleaved = new float[clip.samples * channels];
+            if (!clip.GetData(interleaved, 0))
+            {
+                Debug.LogWarning("[Metronome] AudioClip.GetData failed");
+                return Array.Empty<float>();
+            }
+
+            float[] mono = ToMono(interleaved, channels);
+            var envelope = new float[binCount];
+            float peak = 0f;
+            int sampleCount = mono.Length;
+            for (int i = 0; i < binCount; i++)
+            {
+                int start = (int)((long)i * sampleCount / binCount);
+                int end = (int)((long)(i + 1) * sampleCount / binCount);
+                if (end <= start)
+                {
+                    end = Mathf.Min(start + 1, sampleCount);
+                }
+
+                float max = 0f;
+                for (int s = start; s < end; s++)
+                {
+                    float amplitude = Mathf.Abs(mono[s]);
+                    if (amplitude > max)
+                    {
+                        max = amplitude;
+                    }
+                }
+
+                envelope[i] = max;
+                if (max > peak)
+                {
+                    peak = max;
+                }
+            }
+
+            if (peak > 0f)
+            {
+                for (int i = 0; i < binCount; i++)
+                {
+                    envelope[i] /= peak;
+                }
+            }
+
+            return envelope;
+        }
+
+        /// <summary>
         /// 对 AudioClip 做短时傅里叶变换 (STFT)，返回各时间帧的频谱幅度序列。
         /// 结果按帧顺序展平：frame0[bin0..binN-1], frame1[bin0..binN-1], ...
         /// 其中每帧 bin 数为 windowSize / 2。

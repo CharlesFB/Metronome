@@ -33,6 +33,7 @@
                         </ui:VisualElement>
                         <ui:VisualElement style="flex-grow: 1; flex-direction: row-reverse; align-items: flex-start;">
                             <ui:Button text="Delete Event" parse-escape-sequences="true" display-tooltip-when-elided="true" name="btnDeleteEvent" style="font-size: 15px; width: 200px; margin-top: 6px; margin-bottom: 6px; max-height: 45px;" />
+                            <ui:Button text="Apply" parse-escape-sequences="true" display-tooltip-when-elided="true" name="btnApply" style="font-size: 15px; width: 200px; margin-top: 6px; margin-bottom: 6px; max-height: 45px;" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>

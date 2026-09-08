@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using MagicTavern.FrontEngine.Metronome;
@@ -25,12 +26,19 @@ public class MetronomeGrapherWindow : EditorWindow
 
     private ObjectField _sourceField;
     private SpectrumTrack _track;
-    private Button _btnAddEvent;
+    
+    private Button _btnDeleteEvent;
+    private Button _btnApplyChange;
     private TextField _tfIndex;
     private TextField _tfEventId;
     private TextField _tfTime;
     private TextField _tfPayload;
+    
     private TextField _tfSeek;
+    private TextField _tfDuration;
+    private TextField _tfBpm;
+    private TextField _tfOffset;
+    private Button _btnAddEvent;
 
     private EventLane _currentLane = null;
     private MetroEvent _selectedEvent = null;
@@ -151,9 +159,52 @@ public class MetronomeGrapherWindow : EditorWindow
 
     private void SetupSpectrum(VisualElement root)
     {
-        // 装填频谱
-        
-        // 计算BPM并填入
+        if (_tfBpm == null)
+        {
+            _tfBpm = root.Q<TextField>("tfBpm");
+            _tfOffset = root.Q<TextField>("tfOffset");
+            _tfDuration = root.Q<TextField>("tfDuration");
+        }
+        if (_track == null) return;
+        if (_source == null)
+        {
+            _clip = null;
+            _track.InitData(Array.Empty<float>(), 0f);
+            FillSpectrumInfo(0f, 0f, 0f);
+            return;
+        }
+        _clip = _source.clip;
+        if (_clip != null)
+        {
+            Undo.RecordObject(_source, "Analyze MetroSource");
+            _source.AnalyzeFromClip();
+            EditorUtility.SetDirty(_source);
+            int bins = Mathf.Clamp(Mathf.RoundToInt(_clip.length * 100f), 256, 8192);
+            _track.InitData(AudioClipUtils.GetClipEnvelope(_clip, bins), _clip.length);
+        }
+        else
+        {
+            float duration = _source.duration > 0f ? _source.duration : 0f;
+            _track.InitData(Array.Empty<float>(), duration);
+        }
+        _track.SetSeekSeconds((float)_seekSeconds);
+        FillSpectrumInfo(_source.bpm, _source.beatOffset, _source.duration);
+    }
+    private void FillSpectrumInfo(float bpm, float offset, float duration)
+    {
+        _tfBpm?.SetValueWithoutNotify(bpm.ToString("0.##", CultureInfo.InvariantCulture));
+        _tfOffset?.SetValueWithoutNotify(offset.ToString("0.###", CultureInfo.InvariantCulture));
+        _tfDuration?.SetValueWithoutNotify(FormatDuration(duration));
+    }
+    private static string FormatDuration(float seconds)
+    {
+        if (seconds <= 0f)
+        {
+            return "0:00 (0 ms)";
+        }
+        int ms = Mathf.RoundToInt(seconds * 1000f);
+        int total = Mathf.FloorToInt(seconds);
+        return $"{total / 60}:{total % 60:D2} ({ms} ms)";
     }
 
     private void SetupLaneList(VisualElement root)
@@ -177,7 +228,7 @@ public class MetronomeGrapherWindow : EditorWindow
     {
         if (lane == null) return;
 
-        if (_source == null)
+        if (!_source)
         {
             Debug.LogWarning("[Metronome] 请先指定 MetroSource。");
             _lvLanes.RefreshItem(index);
@@ -270,6 +321,8 @@ public class MetronomeGrapherWindow : EditorWindow
         _tfPayload = root.Q<TextField>("tfPayload");
         _tfSeek = root.Q<TextField>("tfSeek");
         _btnAddEvent = root.Q<Button>("btnAddEvent");
+        _btnApplyChange =  root.Q<Button>("btnApply");
+        _btnDeleteEvent = root.Q<Button>("btnDeleteEvent");
 
         _tfEventId.pickingMode = PickingMode.Position;
         _tfTime.pickingMode = PickingMode.Position;
@@ -282,7 +335,9 @@ public class MetronomeGrapherWindow : EditorWindow
         _tfSeek.SetValueWithoutNotify(_seekSeconds.ToString("0.###", CultureInfo.InvariantCulture));
         _tfSeek.RegisterValueChangedCallback(OnSeekFieldChanged);
         _btnAddEvent.clicked += AddEvent;
-
+        _btnApplyChange.clicked += ApplyEventChange;
+        _btnApplyChange.SetEnabled(false);
+        _btnDeleteEvent.clicked += DeleteEvent;
         RefreshEventList();
     }
 
@@ -347,6 +402,21 @@ public class MetronomeGrapherWindow : EditorWindow
         RefreshEventList();
     }
 
+    private void DeleteEvent()
+    {
+        if (_currentLane == null || _selectedEvent == null)
+        {
+            Debug.LogWarning("[Metronome] 请先选中一个事件。");
+            return;
+        }
+
+        Undo.RecordObject(_currentLane, "Delete MetroEvent");
+        _currentLane.RemoveEvent(_selectedEvent);
+        EditorUtility.SetDirty(_currentLane);
+        _selectedEvent = null;
+        RefreshEventList();
+    }
+
     private void RefreshEventInfo()
     {
         if (_tfIndex == null) return;
@@ -368,13 +438,24 @@ public class MetronomeGrapherWindow : EditorWindow
         }
 
         _applyingEventInfo = false;
+        _btnDeleteEvent?.SetEnabled(_selectedEvent != null && _currentLane != null);
     }
 
     private void OnEventFieldChanged(ChangeEvent<string> evt)
     {
         if (_applyingEventInfo || _selectedEvent == null || _currentLane == null)
             return;
-
+        if (_btnApplyChange != null)
+        {
+            _btnApplyChange.SetEnabled(true);   
+        }
+    }
+    
+    private void ApplyEventChange()
+    {
+        if (_applyingEventInfo || _selectedEvent == null || _currentLane == null)
+            return;
+        _btnApplyChange.SetEnabled(false);
         Undo.RecordObject(_currentLane, "Edit MetroEvent");
         _selectedEvent.eventId = _tfEventId.value;
         _selectedEvent.payload = _tfPayload.value;

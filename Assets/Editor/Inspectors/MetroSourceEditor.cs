@@ -16,6 +16,7 @@ namespace MagicTavern.FrontEngine.Metronome
             {
                 if (GUILayout.Button("Open Metronome Grapher"))
                 {
+                    source.AnalyzeFromClip();
                     MetronomeGrapherWindow.ShowMetronomeTimeline(source);
                 }
             }
