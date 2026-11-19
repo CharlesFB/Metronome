@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.0576111">
+  <test-suite type="TestSuite" id="1041" name="Metronome" fullname="Metronome" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.057611" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1073" name="MetronomeEditor.Tests.dll" fullname="/Users/chenzixiao/Desktop/UnityWorkspace/Personal/Metronome/Library/ScriptAssemblies/MetronomeEditor.Tests.dll" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.036814" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="7309" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1074" name="FB" fullname="FB" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.035564" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1075" name="Metronome" fullname="FB.Metronome" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.034944" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1076" name="Tests" fullname="FB.Metronome.Tests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.034154" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1077" name="Editor" fullname="FB.Metronome.Tests.Editor" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.033305" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1044" name="ChartDocumentTests" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.027278" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1052" name="ActualAudioTooShortRejectsWithoutTrimmingDocument" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.ActualAudioTooShortRejectsWithoutTrimmingDocument" methodname="ActualAudioTooShortRejectsWithoutTrimmingDocument" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="2010065766" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.013176" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1051" name="DuplicateIdentityRejectedAndExplicitDuplicationGetsNewIdentity" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.DuplicateIdentityRejectedAndExplicitDuplicationGetsNewIdentity" methodname="DuplicateIdentityRejectedAndExplicitDuplicationGetsNewIdentity" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="5645754" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.002341" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1046" name="DuplicateLaneAndInvalidTimeAreRejected" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.DuplicateLaneAndInvalidTimeAreRejected" methodname="DuplicateLaneAndInvalidTimeAreRejected" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="1311824024" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.000445" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1045" name="RoundTripPreservesIdentityAndCloneDoesNotEditAsset" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.RoundTripPreservesIdentityAndCloneDoesNotEditAsset" methodname="RoundTripPreservesIdentityAndCloneDoesNotEditAsset" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="661569445" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.000963" asserts="0">
+                  <properties />
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1050" name="SaveAndReadRejectTheSameInvalidTiming" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.SaveAndReadRejectTheSameInvalidTiming" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.002096" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1047" name="SaveAndReadRejectTheSameInvalidTiming(0,4)" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.SaveAndReadRejectTheSameInvalidTiming(0,4)" methodname="SaveAndReadRejectTheSameInvalidTiming" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="137510488" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.000340" asserts="0">
+                    <properties />
+                  </test-case>
+                  <test-case id="1048" name="SaveAndReadRejectTheSameInvalidTiming(120,0)" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.SaveAndReadRejectTheSameInvalidTiming(120,0)" methodname="SaveAndReadRejectTheSameInvalidTiming" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="1963647917" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.000158" asserts="0">
+                    <properties />
+                  </test-case>
+                  <test-case id="1049" name="SaveAndReadRejectTheSameInvalidTiming(120,65)" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.SaveAndReadRejectTheSameInvalidTiming(120,65)" methodname="SaveAndReadRejectTheSameInvalidTiming" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="1203725163" result="Passed" start-time="2026-11-19 09:37:21Z" end-time="2026-11-19 09:37:21Z" duration="0.000096" asserts="0">
+                    <properties />
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

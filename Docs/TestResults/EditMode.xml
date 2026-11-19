@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="19" result="Passed" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.409849">
+  <test-suite type="TestSuite" id="1034" name="Metronome" fullname="Metronome" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.409849" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1059" name="MetronomeEditor.Tests.dll" fullname="/Users/chenzixiao/Desktop/UnityWorkspace/Personal/Metronome/Library/ScriptAssemblies/MetronomeEditor.Tests.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.401144" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="95355" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1060" name="FB" fullname="FB" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.400727" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1061" name="Metronome" fullname="FB.Metronome" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.400533" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1062" name="Tests" fullname="FB.Metronome.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.400285" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1063" name="Editor" fullname="FB.Metronome.Tests.Editor" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.399865" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1035" name="AnalysisTests" fullname="FB.Metronome.Tests.Editor.AnalysisTests" classname="FB.Metronome.Tests.Editor.AnalysisTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.050118" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1036" name="MonoStereoShareTempoAndSilenceFails" fullname="FB.Metronome.Tests.Editor.AnalysisTests.MonoStereoShareTempoAndSilenceFails" methodname="MonoStereoShareTempoAndSilenceFails" classname="FB.Metronome.Tests.Editor.AnalysisTests" runstate="Runnable" seed="247015111" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.042228" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1037" name="ChartDocumentTests" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.006313" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1039" name="DuplicateLaneAndInvalidTimeAreRejected" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.DuplicateLaneAndInvalidTimeAreRejected" methodname="DuplicateLaneAndInvalidTimeAreRejected" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="203792225" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.002688" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1038" name="RoundTripPreservesIdentityAndCloneDoesNotEditAsset" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.RoundTripPreservesIdentityAndCloneDoesNotEditAsset" methodname="RoundTripPreservesIdentityAndCloneDoesNotEditAsset" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="1795909931" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.002677" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1040" name="DispatchTests" fullname="FB.Metronome.Tests.Editor.DispatchTests" classname="FB.Metronome.Tests.Editor.DispatchTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.004412" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1043" name="CallbackSeekInvalidatesOldScan" fullname="FB.Metronome.Tests.Editor.DispatchTests.CallbackSeekInvalidatesOldScan" methodname="CallbackSeekInvalidatesOldScan" classname="FB.Metronome.Tests.Editor.DispatchTests" runstate="Runnable" seed="1015471749" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.001686" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1045" name="ExceptionDoesNotReplayAndSnapshotIgnoresEdits" fullname="FB.Metronome.Tests.Editor.DispatchTests.ExceptionDoesNotReplayAndSnapshotIgnoresEdits" methodname="ExceptionDoesNotReplayAndSnapshotIgnoresEdits" classname="FB.Metronome.Tests.Editor.DispatchTests" runstate="Runnable" seed="913251437" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.000269" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1044" name="PauseInvalidationPreservesRemainingEvents" fullname="FB.Metronome.Tests.Editor.DispatchTests.PauseInvalidationPreservesRemainingEvents" methodname="PauseInvalidationPreservesRemainingEvents" classname="FB.Metronome.Tests.Editor.DispatchTests" runstate="Runnable" seed="1673397241" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.000219" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1042" name="SeekSkipsTargetAndBackwardAllowsReplay" fullname="FB.Metronome.Tests.Editor.DispatchTests.SeekSkipsTargetAndBackwardAllowsReplay" methodname="SeekSkipsTargetAndBackwardAllowsReplay" classname="FB.Metronome.Tests.Editor.DispatchTests" runstate="Runnable" seed="1225714701" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.000176" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1041" name="ZeroTailRollbackAndSameTime" fullname="FB.Metronome.Tests.Editor.DispatchTests.ZeroTailRollbackAndSameTime" methodname="ZeroTailRollbackAndSameTime" classname="FB.Metronome.Tests.Editor.DispatchTests" runstate="Runnable" seed="321915171" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:28Z" duration="0.000919" asserts="0">
+                  <properties />
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1046" name="TimelineEditorTests" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.337801" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1056" name="Apply_RejectsInvalidTimeAtomically_AndPreservesFreeTimeForPayloadEdit" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.Apply_RejectsInvalidTimeAtomically_AndPreservesFreeTimeForPayloadEdit" methodname="Apply_RejectsInvalidTimeAtomically_AndPreservesFreeTimeForPayloadEdit" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="1651665156" result="Passed" start-time="2026-11-19 09:05:28Z" end-time="2026-11-19 09:05:29Z" duration="1.017300" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                </test-case>
+                <test-case id="1058" name="EditorPreview_StartsAtSeek_Advances_AndStops" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.EditorPreview_StartsAtSeek_Advances_AndStops" methodname="EditorPreview_StartsAtSeek_Advances_AndStops" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="1897661488" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.127991" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                </test-case>
+                <test-case id="1054" name="Envelope_PreservesOppositePhaseStereo" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.Envelope_PreservesOppositePhaseStereo" methodname="Envelope_PreservesOppositePhaseStereo" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="907081505" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.000605" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1053" name="MarkerHitTest_UsesTimeAndVerticalBand_CyclesOverlaps" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.MarkerHitTest_UsesTimeAndVerticalBand_CyclesOverlaps" methodname="MarkerHitTest_UsesTimeAndVerticalBand_CyclesOverlaps" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="1061450547" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.000772" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1057" name="RecreateGui_RestoresLaneSelectionAndInformation" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.RecreateGui_RestoresLaneSelectionAndInformation" methodname="RecreateGui_RestoresLaneSelectionAndInformation" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="904935306" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.093609" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                </test-case>
+                <test-case id="1052" name="Snap_ClampsAfterRounding_AndSupportsTriplets" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.Snap_ClampsAfterRounding_AndSupportsTriplets" methodname="Snap_ClampsAfterRounding_AndSupportsTriplets" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="441969682" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.000989" asserts="0">
+                  <properties />
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1051" name="TimeInput_RejectsNonFiniteValues" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.TimeInput_RejectsNonFiniteValues" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.001542" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1047" name="TimeInput_RejectsNonFiniteValues(&quot;NaN&quot;)" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.TimeInput_RejectsNonFiniteValues(&quot;NaN&quot;)" methodname="TimeInput_RejectsNonFiniteValues" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="11780762" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.000264" asserts="0">
+                    <properties />
+                  </test-case>
+                  <test-case id="1048" name="TimeInput_RejectsNonFiniteValues(&quot;Infinity&quot;)" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.TimeInput_RejectsNonFiniteValues(&quot;Infinity&quot;)" methodname="TimeInput_RejectsNonFiniteValues" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="1235698992" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.000112" asserts="0">
+                    <properties />
+                  </test-case>
+                  <test-case id="1049" name="TimeInput_RejectsNonFiniteValues(&quot;-Infinity&quot;)" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.TimeInput_RejectsNonFiniteValues(&quot;-Infinity&quot;)" methodname="TimeInput_RejectsNonFiniteValues" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="482238716" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.000122" asserts="0">
+                    <properties />
+                  </test-case>
+                  <test-case id="1050" name="TimeInput_RejectsNonFiniteValues(&quot;abc&quot;)" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.TimeInput_RejectsNonFiniteValues(&quot;abc&quot;)" methodname="TimeInput_RejectsNonFiniteValues" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="764065207" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.000100" asserts="0">
+                    <properties />
+                  </test-case>
+                </test-suite>
+                <test-case id="1055" name="Window_SeekAddDeleteUndoRedo_UpdatesAssetAndCards" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.Window_SeekAddDeleteUndoRedo_UpdatesAssetAndCards" methodname="Window_SeekAddDeleteUndoRedo_UpdatesAssetAndCards" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="384424515" result="Passed" start-time="2026-11-19 09:05:29Z" end-time="2026-11-19 09:05:29Z" duration="0.092991" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

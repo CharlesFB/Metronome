@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.1209643">
+  <test-suite type="TestSuite" id="1032" name="metronome-clean-verification" fullname="metronome-clean-verification" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.120964" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1058" name="MetronomeEditor.Tests.dll" fullname="/private/tmp/metronome-clean-verification/Library/ScriptAssemblies/MetronomeEditor.Tests.dll" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.112018" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="96378" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1059" name="FB" fullname="FB" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.111092" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1060" name="Metronome" fullname="FB.Metronome" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.110607" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1061" name="Tests" fullname="FB.Metronome.Tests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.110182" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1062" name="Editor" fullname="FB.Metronome.Tests.Editor" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.109717" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1044" name="TimelineEditorTests" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.108495" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1057" name="LargeLane_UsesBoundedCards_PreservesDraft_AndZoomHitTest" fullname="FB.Metronome.Tests.Editor.TimelineEditorTests.LargeLane_UsesBoundedCards_PreservesDraft_AndZoomHitTest" methodname="LargeLane_UsesBoundedCards_PreservesDraft_AndZoomHitTest" classname="FB.Metronome.Tests.Editor.TimelineEditorTests" runstate="Runnable" seed="1740045815" result="Passed" start-time="2026-11-19 09:08:14Z" end-time="2026-11-19 09:08:15Z" duration="1.099697" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                  <output><![CDATA[[MetronomePerf] 10000 events: first layout 1051ms, live cards=11
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

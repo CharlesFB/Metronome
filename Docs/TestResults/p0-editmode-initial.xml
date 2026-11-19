@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Failed(Child)" total="16" passed="15" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.0938464">
+  <test-suite type="TestSuite" id="1057" name="Metronome" fullname="Metronome" runstate="Runnable" testcasecount="34" result="Failed" site="Child" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.093846" total="16" passed="15" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1089" name="MetronomeEditor.Tests.dll" fullname="/Users/chenzixiao/Desktop/UnityWorkspace/Personal/Metronome/Library/ScriptAssemblies/MetronomeEditor.Tests.dll" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.029554" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10743" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1090" name="FB" fullname="FB" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.028548" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1091" name="Metronome" fullname="FB.Metronome" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.027741" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1092" name="Tests" fullname="FB.Metronome.Tests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.027038" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1093" name="Editor" fullname="FB.Metronome.Tests.Editor" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.026275" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1060" name="ChartDocumentTests" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.024689" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1068" name="ActualAudioTooShortRejectsWithoutTrimmingDocument" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.ActualAudioTooShortRejectsWithoutTrimmingDocument" methodname="ActualAudioTooShortRejectsWithoutTrimmingDocument" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="847546132" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.011382" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1067" name="DuplicateIdentityRejectedAndExplicitDuplicationGetsNewIdentity" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.DuplicateIdentityRejectedAndExplicitDuplicationGetsNewIdentity" methodname="DuplicateIdentityRejectedAndExplicitDuplicationGetsNewIdentity" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="1456513941" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.001946" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1062" name="DuplicateLaneAndInvalidTimeAreRejected" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.DuplicateLaneAndInvalidTimeAreRejected" methodname="DuplicateLaneAndInvalidTimeAreRejected" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="1144043303" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.000369" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1061" name="RoundTripPreservesIdentityAndCloneDoesNotEditAsset" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.RoundTripPreservesIdentityAndCloneDoesNotEditAsset" methodname="RoundTripPreservesIdentityAndCloneDoesNotEditAsset" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="950960451" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.000837" asserts="0">
+                  <properties />
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1066" name="SaveAndReadRejectTheSameInvalidTiming" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.SaveAndReadRejectTheSameInvalidTiming" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.002150" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1063" name="SaveAndReadRejectTheSameInvalidTiming(0,4)" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.SaveAndReadRejectTheSameInvalidTiming(0,4)" methodname="SaveAndReadRejectTheSameInvalidTiming" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="1268328788" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.000337" asserts="0">
+                    <properties />
+                  </test-case>
+                  <test-case id="1064" name="SaveAndReadRejectTheSameInvalidTiming(120,0)" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.SaveAndReadRejectTheSameInvalidTiming(120,0)" methodname="SaveAndReadRejectTheSameInvalidTiming" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="377149674" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.000086" asserts="0">
+                    <properties />
+                  </test-case>
+                  <test-case id="1065" name="SaveAndReadRejectTheSameInvalidTiming(120,65)" fullname="FB.Metronome.Tests.Editor.ChartDocumentTests.SaveAndReadRejectTheSameInvalidTiming(120,65)" methodname="SaveAndReadRejectTheSameInvalidTiming" classname="FB.Metronome.Tests.Editor.ChartDocumentTests" runstate="Runnable" seed="1368218304" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.000084" asserts="0">
+                    <properties />
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1105" name="MetronomeSample.Tests.dll" fullname="/Users/chenzixiao/Desktop/UnityWorkspace/Personal/Metronome/Library/ScriptAssemblies/MetronomeSample.Tests.dll" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.055062" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10743" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1106" name="FB" fullname="FB" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.054678" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1107" name="Metronome" fullname="FB.Metronome" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.054354" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1108" name="Tests" fullname="FB.Metronome.Tests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.054032" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestSuite" id="1109" name="P0" fullname="FB.Metronome.Tests.P0" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.053779" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="TestFixture" id="1094" name="P0ReliabilityTests" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.053480" total="9" passed="8" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1095" name="AtomicSaveRejectsBadInputAndRecoversPreviousBackup" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.AtomicSaveRejectsBadInputAndRecoversPreviousBackup" methodname="AtomicSaveRejectsBadInputAndRecoversPreviousBackup" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="2095700107" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.008194" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1103" name="DecoderFailureDoesNotRemainLoading" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.DecoderFailureDoesNotRemainLoading" methodname="DecoderFailureDoesNotRemainLoading" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="1658354872" result="Failed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.013195" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: Failed
+  But was:  Succeeded
+]]></message>
+                    <stack-trace><![CDATA[at FB.Metronome.Tests.P0.P0ReliabilityTests+<DecoderFailureDoesNotRemainLoading>d__12.MoveNext () [0x000bc] in /Users/chenzixiao/Desktop/UnityWorkspace/Personal/Metronome/Assets/Samples/FB Metronome/0.1.0/Minimal Rhythm + DIY/Tests/Editor/P0ReliabilityTests.cs:155
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0004e] in ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:46
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[
+IgnoreFailingMessages:true
+Error: Cannot create FMOD::Sound instance for clip "" (FMOD error: Unsupported file or audio format. )
+
+IgnoreFailingMessages:false
+]]></output>
+                </test-case>
+                <test-case id="1096" name="FailedReplacementKeepsExistingDocument" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.FailedReplacementKeepsExistingDocument" methodname="FailedReplacementKeepsExistingDocument" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="800746850" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.003201" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1101" name="InvalidParametersRejectedBeforeMutatingConductor" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.InvalidParametersRejectedBeforeMutatingConductor" methodname="InvalidParametersRejectedBeforeMutatingConductor" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="38143755" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.002261" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1102" name="LoaderCancellationFailureAndOwnership" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.LoaderCancellationFailureAndOwnership" methodname="LoaderCancellationFailureAndOwnership" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="1830379961" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.006183" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                </test-case>
+                <test-case id="1097" name="MusicRelocationRequiresSameContentAndDuration" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.MusicRelocationRequiresSameContentAndDuration" methodname="MusicRelocationRequiresSameContentAndDuration" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="1909908517" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.003599" asserts="0">
+                  <properties />
+                </test-case>
+                <test-case id="1104" name="RestoreFailureReplacementAndDisableKeepOwnershipConsistent" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.RestoreFailureReplacementAndDisableKeepOwnershipConsistent" methodname="RestoreFailureReplacementAndDisableKeepOwnershipConsistent" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="1333374884" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.013132" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1100" name="TailClockRetainsLateWindowFreezesAndResets" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.TailClockRetainsLateWindowFreezesAndResets" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.001880" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1098" name="TailClockRetainsLateWindowFreezesAndResets(0.2d)" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.TailClockRetainsLateWindowFreezesAndResets(0.2d)" methodname="TailClockRetainsLateWindowFreezesAndResets" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="1512166414" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.001132" asserts="0">
+                    <properties />
+                  </test-case>
+                  <test-case id="1099" name="TailClockRetainsLateWindowFreezesAndResets(-0.05d)" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.TailClockRetainsLateWindowFreezesAndResets(-0.05d)" methodname="TailClockRetainsLateWindowFreezesAndResets" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="1513288405" result="Passed" start-time="2026-11-19 09:44:00Z" end-time="2026-11-19 09:44:00Z" duration="0.000388" asserts="0">
+                    <properties />
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,2 @@
+[MetronomePlayer] song=3.789, effects=1, misses=4, driftSamples=0
+[MetronomePlayer] SMOKE PASSED

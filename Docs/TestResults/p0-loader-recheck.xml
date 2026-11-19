@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.0787911">
+  <test-suite type="TestSuite" id="1057" name="Metronome" fullname="Metronome" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.078791" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1105" name="MetronomeSample.Tests.dll" fullname="/Users/chenzixiao/Desktop/UnityWorkspace/Personal/Metronome/Library/ScriptAssemblies/MetronomeSample.Tests.dll" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.065018" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1106" name="FB" fullname="FB" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.064489" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1107" name="Metronome" fullname="FB.Metronome" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.064131" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1108" name="Tests" fullname="FB.Metronome.Tests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.063781" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1109" name="P0" fullname="FB.Metronome.Tests.P0" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.063420" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1094" name="P0ReliabilityTests" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.062556" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1103" name="DecoderFailureDoesNotRemainLoading" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.DecoderFailureDoesNotRemainLoading" methodname="DecoderFailureDoesNotRemainLoading" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="1173004814" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.022785" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                  <output><![CDATA[
+IgnoreFailingMessages:true
+Error: Cannot create FMOD::Sound instance for clip "" (FMOD error: Unsupported file or audio format. )
+
+IgnoreFailingMessages:false
+]]></output>
+                </test-case>
+                <test-case id="1102" name="LoaderCancellationFailureAndOwnership" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.LoaderCancellationFailureAndOwnership" methodname="LoaderCancellationFailureAndOwnership" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="2068351406" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.008872" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="RestoreFailureReplacementAndDisableKeepOwnershipConsistent" fullname="FB.Metronome.Tests.P0.P0ReliabilityTests.RestoreFailureReplacementAndDisableKeepOwnershipConsistent" methodname="RestoreFailureReplacementAndDisableKeepOwnershipConsistent" classname="FB.Metronome.Tests.P0.P0ReliabilityTests" runstate="Runnable" seed="1930142112" result="Passed" start-time="2026-11-19 09:44:41Z" end-time="2026-11-19 09:44:41Z" duration="0.019964" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
