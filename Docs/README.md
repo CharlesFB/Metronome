@@ -9,3 +9,5 @@
 - [测试报告目录](TestResults)：保留的 XML 和 Player 运行摘要。
 
 首次使用建议按详细教程第 2 节跑通示例，再按第 4～7 节接入自己的音乐与游戏脚本。
+
+- [落地接缝扬尘示例](ImpactDustExample.md)：独立的 Rigidbody + ParticleSystem 场景、预览与复用说明。

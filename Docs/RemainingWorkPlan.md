@@ -137,3 +137,7 @@ Unity 2022.3.62f2，EditMode `ChartDocumentTests`：7/7 通过，0 失败。包�
 - 原子替换失败保留主档、备份恢复、音乐移动/替换识别、正负校准尾段、暂停/重置、无效参数、实际 WAV 成功与失败、快速切换及禁用取消均已覆盖。场景实际输入、物理延迟及不同平台文件系统仍留给发布前验收。
 
 **状态：本次方案剩余 P0 已完成；后续从 P1 开始。未重新打包，Dist 仍为旧快照。**
+
+## 独立示例补充：落地接缝扬尘
+
+已新增 `Assets/Examples/ImpactDust/ImpactDust.unity`：三物体物理落地、底边向外扬尘与碎屑、循环与手动重播。此示例与音乐调度解耦，不改变 P1/P2 优先级。实现、预览及验证边界见 [ImpactDustExample.md](ImpactDustExample.md)。
