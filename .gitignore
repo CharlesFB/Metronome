@@ -105,3 +105,10 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# macOS Finder metadata
+.DS_Store
+.DS_Store.meta
+
+# Explicitly version the documented delivery snapshots.
+!/Dist/*.unitypackage
