@@ -141,3 +141,7 @@ Unity 2022.3.62f2，EditMode `ChartDocumentTests`：7/7 通过，0 失败。包�
 ## 独立示例补充：落地接缝扬尘
 
 已新增 `Assets/Examples/ImpactDust/ImpactDust.unity`：三物体物理落地、底边向外扬尘与碎屑、循环与手动重播。此示例与音乐调度解耦，不改变 P1/P2 优先级。实现、预览及验证边界见 [ImpactDustExample.md](ImpactDustExample.md)。
+
+## 可选后续能力：可变 Pitch（仅方案）
+
+脚本级设计已另存 [VariablePitchPlan.md](VariablePitchPlan.md)。覆盖受控倍率、分段时钟、历史延迟映射、事件游标和示例判定；当前源码仍固定 1x。此项不改变已完成 P0 的状态，尚未开始实现，按独立功能批次推进。
