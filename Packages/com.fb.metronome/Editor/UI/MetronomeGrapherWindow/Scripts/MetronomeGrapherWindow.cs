@@ -30,6 +30,7 @@ namespace FB.Metronome.Editor.UI
         [SerializeField] private bool _sourceLocked;
         [SerializeField] private List<EventLane> _laneSlots = new List<EventLane> { null };
         [SerializeField] private EventLane _currentLane;
+        private MetroSource _adoptedSource;
         [SerializeField] private int _selectedIndex = -1;
         [SerializeField] private double _seekSeconds;
         [SerializeField] private bool _snapEnabled = true;
@@ -82,8 +83,12 @@ namespace FB.Metronome.Editor.UI
             if (lane == null || lane.source == null) return;
             var window = OpenWindow();
             window.BindSource(lane.source, true);
+            if (window._source != null && !window._source.Lanes.Contains(lane))
+            {
+                window._source.Lanes.Add(lane);
+                EditorUtility.SetDirty(window._source);
+            }
             window.NormalizeLaneSlots();
-            if (!window._laneSlots.Contains(lane)) window._laneSlots.Insert(window._laneSlots.Count - 1, lane);
             window._currentLane = lane;
             window._selectedEvent = null;
             window._selectedIndex = -1;
@@ -230,7 +235,8 @@ namespace FB.Metronome.Editor.UI
             {
                 StopPreview();
                 _source = source;
-                _laneSlots = new List<EventLane> { null };
+                _laneSlots = null;
+                _adoptedSource = null;
                 _currentLane = null;
                 _selectedEvent = null;
                 _selectedIndex = -1;
@@ -246,11 +252,63 @@ namespace FB.Metronome.Editor.UI
 
         private void NormalizeLaneSlots()
         {
-            if (_laneSlots == null) _laneSlots = new List<EventLane>();
+            if (_source != null && _adoptedSource != _source)
+            {
+                AdoptExistingLanes(_source);
+                _adoptedSource = _source;
+            }
+
+            var lanes = new List<EventLane>();
             var seen = new HashSet<EventLane>();
-            _laneSlots.RemoveAll(lane => lane == null || _source == null || lane.source != _source || !seen.Add(lane));
+            if (_source != null)
+            {
+                var sourceLanes = _source.Lanes;
+                bool changed = false;
+                for (int i = sourceLanes.Count - 1; i >= 0; i--)
+                {
+                    var lane = sourceLanes[i];
+                    if (lane == null || !seen.Add(lane))
+                    {
+                        sourceLanes.RemoveAt(i);
+                        changed = true;
+                        continue;
+                    }
+                    if (lane.source != _source)
+                    {
+                        if (lane.source != null && lane.source.Lanes.Remove(lane))
+                            EditorUtility.SetDirty(lane.source);
+                        lane.source = _source;
+                        EditorUtility.SetDirty(lane);
+                        changed = true;
+                    }
+                }
+                lanes.AddRange(sourceLanes);
+                if (changed) EditorUtility.SetDirty(_source);
+            }
+
+            _laneSlots = lanes;
             if (!_laneSlots.Contains(_currentLane)) { _currentLane = null; _selectedEvent = null; _selectedIndex = -1; }
             _laneSlots.Add(null);
+        }
+
+        /// <summary>
+        /// 旧数据只有 EventLane.source 反向引用；第一次打开某个 Source 时，把工程里引用它的
+        /// Lane 补进 Source.Lanes，之后以 Source.Lanes 为准。
+        /// </summary>
+        private void AdoptExistingLanes(MetroSource source)
+        {
+            if (source == null) return;
+            var lanes = source.Lanes;
+            var known = new HashSet<EventLane>(lanes);
+            bool changed = false;
+            foreach (var guid in AssetDatabase.FindAssets("t:EventLane"))
+            {
+                var lane = AssetDatabase.LoadAssetAtPath<EventLane>(AssetDatabase.GUIDToAssetPath(guid));
+                if (lane == null || lane.source != source || !known.Add(lane)) continue;
+                lanes.Add(lane);
+                changed = true;
+            }
+            if (changed) EditorUtility.SetDirty(source);
         }
 
         private void SetupLaneList(VisualElement root)
@@ -296,14 +354,26 @@ namespace FB.Metronome.Editor.UI
 
         private void OnLaneAssigned(int index, EventLane lane)
         {
-            if (index < 0 || index >= _laneSlots.Count) return;
-            if (_source == null || lane == null || lane.source != _source || _laneSlots.Contains(lane))
+            if (_source == null || lane == null) return;
+            var lanes = _source.Lanes;
+            if (lanes.Contains(lane))
             {
-                ShowStatus("请拖入引用当前 Source 的 Lane，且不能重复。", true);
-                _lvLanes.RefreshItem(index);
+                ShowStatus("该 Lane 已经在当前 Source 中。", true);
+                RefreshLaneList();
                 return;
             }
-            _laneSlots[index] = lane;
+
+            Undo.RecordObject(_source, "Assign Lane");
+            Undo.RecordObject(lane, "Assign Lane");
+            if (lane.source != null && lane.source != _source)
+            {
+                if (lane.source.Lanes.Remove(lane)) EditorUtility.SetDirty(lane.source);
+            }
+            lane.source = _source;
+            lanes.Add(lane);
+            EditorUtility.SetDirty(_source);
+            EditorUtility.SetDirty(lane);
+
             _currentLane = lane;
             _selectedEvent = null;
             _selectedIndex = -1;
@@ -314,9 +384,23 @@ namespace FB.Metronome.Editor.UI
 
         private void OnLaneRemoved(int index)
         {
-            if (index < 0 || index >= _laneSlots.Count || _laneSlots[index] == null) return;
+            if (_source == null || _laneSlots == null || index < 0 || index >= _laneSlots.Count) return;
             var removed = _laneSlots[index];
-            _laneSlots.RemoveAt(index);
+            if (removed == null) return;
+            int sourceIndex = _source.Lanes.IndexOf(removed);
+            if (sourceIndex < 0)
+            {
+                RefreshLaneList();
+                return;
+            }
+
+            Undo.RecordObject(_source, "Remove Lane");
+            Undo.RecordObject(removed, "Remove Lane");
+            _source.Lanes.RemoveAt(sourceIndex);
+            if (removed.source == _source) removed.source = null;
+            EditorUtility.SetDirty(_source);
+            EditorUtility.SetDirty(removed);
+
             if (_currentLane == removed) { _currentLane = null; _selectedEvent = null; _selectedIndex = -1; }
             RefreshLaneList();
             RefreshEvents();

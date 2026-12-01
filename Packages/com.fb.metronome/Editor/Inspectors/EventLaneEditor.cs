@@ -10,9 +10,28 @@ namespace FB.Metronome.Editor.Inspectors
     {
         public override void OnInspectorGUI()
         {
+            var lane = (EventLane)target;
+            var oldSource = lane.source;
             DrawDefaultInspector();
 
-            var lane = (EventLane)target;
+            if (lane.source != oldSource)
+            {
+                if (oldSource != null && oldSource.Lanes.Remove(lane))
+                    EditorUtility.SetDirty(oldSource);
+                if (lane.source != null && !lane.source.Lanes.Contains(lane))
+                {
+                    lane.source.Lanes.Add(lane);
+                    EditorUtility.SetDirty(lane.source);
+                }
+                EditorUtility.SetDirty(lane);
+            }
+            else if (lane.source != null && !lane.source.Lanes.Contains(lane))
+            {
+                // 旧数据只设置了 Lane.source；顺手补进 Source.Lanes。
+                lane.source.Lanes.Add(lane);
+                EditorUtility.SetDirty(lane.source);
+            }
+
             using (new EditorGUI.DisabledScope(lane.source == null))
             {
                 if (GUILayout.Button("Open Metronome Grapher"))

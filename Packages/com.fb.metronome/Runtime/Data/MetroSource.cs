@@ -1,4 +1,5 @@
 using FB.Metronome.Analysis;
+using System.Collections.Generic;
 using UnityEngine.Scripting.APIUpdating;
 using UnityEngine;
 
@@ -25,6 +26,21 @@ namespace FB.Metronome.Data
         public int beatsPerMeasure = 4;
         [Tooltip("拍号分母。BPM 以此音符为一拍；每拍秒数始终为 60/BPM。")]
         public int beatUnit = 4;
+
+        [Header("Lanes")]
+        [Tooltip("属于这个 Source 的 Lane。Metronome Grapher 读写这份列表；EventLane.source 是反向引用。")]
+        [SerializeField, HideInInspector]
+        private List<EventLane> lanes = new List<EventLane>();
+
+        /// <summary>属于这个 Source 的 Lane。没有对应资产时返回空列表，不返回 null。</summary>
+        public List<EventLane> Lanes
+        {
+            get
+            {
+                if (lanes == null) lanes = new List<EventLane>();
+                return lanes;
+            }
+        }
 
         /// <summary>
         /// 从 Direct Clip 填充时长并估算 BPM。Addressables / 外部路径加载属于后续阶段。
